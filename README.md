@@ -13,7 +13,7 @@ A tiny, native notepad for Windows. Minimal, translucent, Markdown-friendly, sty
 
 ## Download
 
-Grab `jot.exe` (or the zip) from the [latest release](https://github.com/zeldxh/jot/releases/latest) and run it.
+Grab `jot.exe` (or the zip) from the [latest release](https://github.com/zelkru/jot/releases/latest) and run it.
 It is a single file, no installer needed. Windows may show a SmartScreen warning because the exe is unsigned:
 choose **More info**, then **Run anyway**.
 
