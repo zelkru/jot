@@ -39,7 +39,8 @@ Markdown styling is on for `.md` files and for new, unsaved documents.
 
 ## Config
 
-`~/.config/jot/config.toml`, created when you change a setting and reloaded when edited:
+`~/.config/jot/config.toml` (under `%USERPROFILE%`), created when you change a setting and reloaded
+when edited. The `JOT_CONFIG` environment variable points to another file.
 
 ```toml
 font = "IosevkaTerm Nerd Font Mono"   # installed family name, or a path to a .ttf/.otf
@@ -80,4 +81,6 @@ Files over 1 MB open with Markdown styling off.
   lays the whole text out each edit, so multi-megabyte files will feel slower.
 - Markdown markers (`#`, `**`) are dimmed, not hidden.
 
-MIT licensed.
+## License
+
+[MIT](LICENSE)
