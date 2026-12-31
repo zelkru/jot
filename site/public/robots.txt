@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jot.euxora.net/sitemap-index.xml
