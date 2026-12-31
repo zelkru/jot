@@ -4,10 +4,10 @@ import editor from "../assets/editor.png";
 import Brand from "../components/Brand.astro";
 import Shot from "../components/Shot.astro";
 import Page from "../layouts/Page.astro";
-import { download, repo } from "../links";
+import { download, portable, repo } from "../links";
 
 const description =
-  "A tiny, native notepad for Windows, written in Rust. Live Markdown, tabs, focus mode and a translucent window in one 14 MB exe. Free and open source.";
+  "A tiny, native notepad for Windows, written in Rust. Live Markdown, tabs, focus mode and a translucent window, installed or portable. Free and open source.";
 const version = readFileSync("../Cargo.toml", "utf8").match(/^version = "(.+)"/m)?.[1];
 
 const schema = {
@@ -22,7 +22,7 @@ const schema = {
   operatingSystem: "Windows",
   softwareVersion: version,
   downloadUrl: download,
-  fileSize: "14 MB",
+  fileSize: "4.4 MB",
   license: `${repo}/blob/main/LICENSE`,
   sameAs: repo,
   isAccessibleForFree: true,
@@ -34,12 +34,12 @@ const schema = {
   <div class="copy">
     <a class="tag" href="/rust"><Brand name="rust" />Built in Rust</a>
     <h1>A tiny notepad for Windows</h1>
-    <p>Translucent, tabbed, and Markdown takes shape as you type. One exe, no installer.</p>
+    <p>Translucent, tabbed, and Markdown takes shape as you type. Install it, or run it from a single exe.</p>
     <div class="actions">
       <a class="button" href={download}><Brand name="windows" size={16} />Download</a>
       <a class="button quiet" href={repo}><Brand name="github" />Source</a>
     </div>
-    <small>Version {version}. Free and open source.</small>
+    <small>Version {version}. Also as a <a href={portable}>portable exe</a>.</small>
   </div>
   <Shot src={editor} alt="A trip note in jot, with styled Markdown headings, a task list and a link" />
 </Page>
