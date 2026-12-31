@@ -10,6 +10,8 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 BG = (0x00, 0x00, 0x00)  # main background
 FG = (0xF8, 0xF8, 0xF8)  # bright foreground
+DIM = (0x30, 0x30, 0x30)  # text outside the current paragraph
+LIT = (0xD8, 0xD8, 0xD8)  # main text
 SIZES = [16, 24, 32, 48, 64, 128, 256]
 WINDOW_ICON_SIZE = 64
 SS = 8  # supersampling factor for smooth edges
@@ -71,12 +73,36 @@ def ico(images):
     return bytes(out) + b"".join(images.values())
 
 
+def bmp(width, height):
+    """The installer's side picture: the mark over lines of text, with one lit as in focus mode."""
+    pixels = [[BG] * width for _ in range(height)]
+    for y in range(40):
+        for x in range(40):
+            # The mark without its tile, at one pixel per unit and a bit, on the text margin.
+            if color_at(8 + (x + 0.5) * 0.75, 6 + (y + 0.5) * 0.75) == FG:
+                pixels[24 + y][20 + x] = FG
+    lines = [(DIM, (104, 118, 72)), (LIT, (112, 96, 120, 48)), (DIM, (90, 116, 108, 60))]
+    y = 132
+    for color, widths in lines:
+        for line in widths:
+            for row in range(y, y + 3):
+                pixels[row][20 : 20 + line] = [color] * line
+            y += 12
+        y += 14
+    # BMP rows go bottom up, in BGR, padded to 4 bytes.
+    pad = b"\0" * (-width * 3 % 4)
+    data = b"".join(b"".join(bytes(p[::-1]) for p in row) + pad for row in reversed(pixels))
+    header = struct.pack("<2sIHHI", b"BM", 54 + len(data), 0, 0, 54)
+    return header + struct.pack("<IiiHHIIiiII", 40, width, height, 1, 24, 0, len(data), 2835, 2835, 0, 0) + data
+
+
 def main():
     images = {size: png(size) for size in SIZES}
     files = {
         "logo.svg": SVG.encode(),
         "jot.ico": ico(images),
         "icon.png": images[WINDOW_ICON_SIZE],
+        "installer.bmp": bmp(164, 314),
     }
     for name, data in files.items():
         (ASSETS / name).write_bytes(data)
