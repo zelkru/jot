@@ -3,7 +3,7 @@
 
 use crate::config::{Config, TabBar, MAX_FONT_SIZE, MIN_FONT_SIZE, MIN_OPACITY};
 use crate::doc::{hash_of, Doc, GalleyCache};
-use crate::highlight::{self, Options, BG, BLUE, BLUE_BRIGHT, FAINT, FG, MUTED, RAISED, RED, YELLOW};
+use crate::highlight::{self, Options, BG, BLUE, BLUE_BRIGHT, BORDER, FAINT, FG, HOVER, MUTED, RAISED, RED, SELECTION, YELLOW};
 use crate::{fonts, text_util};
 use eframe::egui::{
     self, text::CCursor, text::CCursorRange, text_edit::TextEditState, Align, Align2, Color32, FontFamily,
@@ -530,7 +530,7 @@ impl Jot {
             let r = egui::Rect::from_min_size(egui::pos2(x, rect.top()), egui::vec2(button_w, TITLE_BAR_HEIGHT));
             let resp = ui.interact(r, ui.id().with(("btn", i)), egui::Sense::click());
             if resp.hovered() {
-                let hover = if i == 2 { Color32::from_rgb(0xac, 0x42, 0x42) } else { RAISED };
+                let hover = if i == 2 { Color32::from_rgb(0xac, 0x42, 0x42) } else { HOVER };
                 ui.painter().rect_filled(r, 0.0, hover);
             }
             ui.painter().text(r.center(), Align2::CENTER_CENTER, *label, FontId::new(14.0, FontFamily::Monospace), FG);
@@ -569,7 +569,7 @@ impl Jot {
             let fill = if active {
                 RAISED
             } else if hovered {
-                Color32::from_rgb(0x20, 0x20, 0x20)
+                HOVER
             } else {
                 Color32::TRANSPARENT
             };
@@ -590,7 +590,7 @@ impl Jot {
 
             if active || hovered {
                 if close.hovered() {
-                    ui.painter().rect_filled(close_r, 3.0, Color32::from_rgb(0x38, 0x38, 0x38));
+                    ui.painter().rect_filled(close_r, 3.0, SELECTION);
                 }
                 ui.painter().text(
                     close_r.center(),
@@ -616,7 +616,7 @@ impl Jot {
         let plus = egui::Rect::from_min_size(egui::pos2(x + 2.0, rect.top() + 4.0), egui::vec2(28.0, TITLE_BAR_HEIGHT - 4.0));
         let resp = ui.interact(plus, ui.id().with("new-tab"), egui::Sense::click());
         if resp.hovered() {
-            ui.painter().rect_filled(plus, 4.0, RAISED);
+            ui.painter().rect_filled(plus, 4.0, HOVER);
         }
         ui.painter().text(plus.center(), Align2::CENTER_CENTER, "+", FontId::new(16.0, FontFamily::Monospace), MUTED);
         if resp.clicked() {
@@ -711,8 +711,8 @@ impl Jot {
             .anchor(Align2::CENTER_CENTER, egui::vec2(0.0, 0.0))
             .show(ctx, |ui| {
                 Frame::NONE
-                    .fill(Color32::from_rgba_unmultiplied(0x20, 0x20, 0x20, 0xf5))
-                    .stroke(egui::Stroke::new(1.0, Color32::from_rgb(0x38, 0x38, 0x38)))
+                    .fill(Color32::from_rgba_unmultiplied(0x14, 0x14, 0x14, 0xf5))
+                    .stroke(egui::Stroke::new(1.0, BORDER))
                     .corner_radius(8.0)
                     .inner_margin(Margin::same(22))
                     .show(ui, |ui| {
@@ -884,7 +884,7 @@ fn configure_visuals(ctx: &egui::Context) {
     v.window_fill = RAISED;
     v.extreme_bg_color = Color32::TRANSPARENT;
     v.override_text_color = Some(FG);
-    v.selection.bg_fill = Color32::from_rgb(0x38, 0x38, 0x38);
+    v.selection.bg_fill = SELECTION;
     v.selection.stroke = egui::Stroke::new(1.0, BLUE_BRIGHT);
     v.text_cursor.stroke = egui::Stroke::new(2.0, FG);
     v.widgets.noninteractive.bg_stroke = egui::Stroke::NONE;
