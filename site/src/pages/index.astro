@@ -1,0 +1,128 @@
+---
+import { readFileSync } from "node:fs";
+import { Image } from "astro:assets";
+import { Cpu, Feather, Focus, Keyboard, Scale, Zap } from "@lucide/astro";
+import Brand from "../components/Brand.astro";
+import Head from "../components/Head.astro";
+import editor from "../assets/editor.png";
+import focus from "../assets/focus.png";
+import keys from "../assets/keys.png";
+import "../styles/global.css";
+
+const repo = "https://github.com/zelkru/jot";
+const download = `${repo}/releases/latest/download/jot.exe`;
+const title = "jot: a tiny Markdown notepad for Windows, built in Rust";
+const description =
+  "A tiny, native notepad for Windows, written in Rust. Live Markdown, tabs, focus mode and a translucent window in one 14 MB exe. Free and open source.";
+const version = readFileSync("../Cargo.toml", "utf8").match(/^version = "(.+)"/m)?.[1];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "jot",
+  description,
+  url: Astro.site,
+  image: new URL("/og.png", Astro.site),
+  screenshot: new URL(editor.src, Astro.site),
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Windows",
+  softwareVersion: version,
+  downloadUrl: download,
+  fileSize: "14 MB",
+  license: `${repo}/blob/main/LICENSE`,
+  sameAs: repo,
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+};
+
+// Startup time comes from a release build on a desktop PC.
+const facts = [
+  { icon: Feather, name: "One 14 MB exe", text: "Nothing to install and nothing else to download." },
+  { icon: Zap, name: "Opens right away", text: "The window is ready in under 0.4 seconds on a desktop PC." },
+  { icon: Cpu, name: "No browser inside", text: "Native code, drawn on your GPU with egui and DirectX 12." },
+  { icon: Scale, name: "Open source", text: "MIT licensed. Read it, change it, build it yourself." },
+];
+const shot = { widths: [900, 1350, 1800], sizes: "(max-width: 800px) 700px, 60vw", quality: 90 };
+---
+
+<!doctype html>
+<html lang="en">
+  <head><Head title={title} description={description} schema={schema} /></head>
+  <body>
+    <header>
+      <a class="brand" href="#write" aria-label="jot, back to start">
+        <svg viewBox="7 5 18 22" aria-hidden="true"><path d="M8 6h8v10h8v10H8z"></path><path d="M18 6l6 6v2h-6z"></path></svg>jot
+      </a>
+      <nav aria-label="Sections">
+        <a href="#write" aria-current="true">Write</a>
+        <a href="#focus">Focus</a>
+        <a href="#keys">Keys</a>
+        <a href="#rust">Rust</a>
+      </nav>
+      <a class="source" href={repo}><Brand name="github" />GitHub</a>
+    </header>
+
+    <main tabindex="-1">
+      <section id="write">
+        <div class="copy">
+          <a class="tag" href="#rust"><Brand name="rust" />Built in Rust</a>
+          <h1>A tiny notepad for Windows</h1>
+          <p>Translucent, tabbed, and Markdown takes shape as you type. One exe, no installer.</p>
+          <div class="actions">
+            <a class="button" href={download}><Brand name="windows" size={16} />Download</a>
+            <a class="button quiet" href={repo}><Brand name="github" />Source</a>
+          </div>
+          <small>Version {version}. Free and open source.</small>
+        </div>
+        <div class="window">
+          <Image src={editor} alt="A trip note in jot, with styled Markdown headings, a task list and a link" loading="eager" fetchpriority="high" {...shot} />
+        </div>
+      </section>
+
+      <section id="focus">
+        <div class="copy">
+          <Focus class="mark" size={28} stroke-width={1.5} />
+          <h2>One paragraph at a time</h2>
+          <p>Focus mode hides the tabs, the status bar and the line numbers, then dims everything but the paragraph you are writing.</p>
+          <p class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F</kbd></p>
+        </div>
+        <div class="window">
+          <Image src={focus} alt="Focus mode in jot, with one paragraph lit and the rest dimmed" {...shot} />
+        </div>
+      </section>
+
+      <section id="keys">
+        <div class="copy">
+          <Keyboard class="mark" size={28} stroke-width={1.5} />
+          <h2>Your hands stay on the keyboard</h2>
+          <p>Tabs, search, font size and opacity all have a shortcut. When you forget one, the full list is a single key away.</p>
+          <p class="keys"><kbd>F1</kbd></p>
+        </div>
+        <div class="window middle">
+          <Image src={keys} alt="The list of keyboard shortcuts in jot, open over a note" {...shot} />
+        </div>
+      </section>
+
+      <section id="rust">
+        <div class="copy">
+          <span class="mark"><Brand name="rust" size={32} /></span>
+          <h2>Native, and written in Rust</h2>
+          <p>jot is a real Windows program, not a web page in a frame. That keeps it small, quick to open and quiet in the background.</p>
+          <div class="actions">
+            <a class="button" href={download}><Brand name="windows" size={16} />Download</a>
+          </div>
+        </div>
+        <ul class="facts">
+          {facts.map(({ icon: Icon, name, text }) => (
+            <li>
+              <Icon size={24} stroke-width={1.5} />
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+    <script src="../scripts/panels.js"></script>
+  </body>
+</html>
