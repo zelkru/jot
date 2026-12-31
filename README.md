@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://jot.euxora.net">Website</a> &nbsp;·&nbsp;
   <a href="https://github.com/zelkru/jot/releases/latest">Download</a>
 </p>
 
