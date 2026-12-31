@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>A tiny, native notepad for Windows.</strong><br>
-  Translucent, tabbed, live Markdown. One exe, no installer.<br>
+  Translucent, tabbed, live Markdown. Installed or portable.<br>
   Styled with <a href="https://github.com/zelkru/ash">Ash</a>.
 </p>
 
@@ -32,8 +32,13 @@
 
 ## Get it
 
-Download `jot.exe` from the [latest release](https://github.com/zelkru/jot/releases/latest) and run it.
-The exe is unsigned, so if SmartScreen warns you, choose **More info**, then **Run anyway**.
+- **[Installer](https://github.com/zelkru/jot/releases/latest/download/jot-setup.exe)**: installs for your user, with no administrator rights.
+- **[Portable](https://github.com/zelkru/jot/releases/latest/download/jot.exe)**: a single exe that runs from anywhere.
+
+They are unsigned, so if SmartScreen warns you, choose **More info**, then **Run anyway**.
+
+To update, press `F1` in jot to see your version and check for updates, then run the new installer.
+It closes jot first, asks about unsaved changes and keeps your settings.
 
 ## Keys
 
@@ -75,6 +80,7 @@ cargo run --release -- notes.md todo.md
 pwsh ./scripts/install.ps1   # builds, installs for your user, adds a Start Menu shortcut
 ```
 
+`scripts/package.sh` builds the installer from `dist/jot.exe` with [NSIS](https://nsis.sourceforge.io).
 `python scripts/make-icon.py` regenerates the logo and icons in `assets/`.
 
 ## Good to know
