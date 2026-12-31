@@ -16,6 +16,7 @@ use std::time::{Duration, Instant, SystemTime};
 
 /// Above this size Markdown styling is skipped to keep editing fast.
 const LARGE_FILE_BYTES: usize = 1_000_000;
+const RELEASES: &str = "https://github.com/zelkru/jot/releases/latest";
 const TITLE_BAR_HEIGHT: f32 = 30.0;
 const STATUS_BAR_HEIGHT: f32 = 24.0;
 const CFG_POLL: Duration = Duration::from_millis(1000);
@@ -727,6 +728,14 @@ impl Jot {
                         });
                         ui.add_space(8.0);
                         ui.label(egui::RichText::new("F1 or Esc to close").color(FAINT).monospace().size(12.0));
+                        ui.horizontal(|ui| {
+                            let small = |text: &str| egui::RichText::new(text).color(FAINT).monospace().size(12.0);
+                            ui.label(small(concat!("jot ", env!("CARGO_PKG_VERSION"))));
+                            let link = ui.link(small("check for updates").color(BLUE));
+                            if link.on_hover_text(RELEASES).clicked() {
+                                ctx.open_url(egui::OpenUrl::new_tab(RELEASES));
+                            }
+                        });
                     });
             });
         // A click outside the panel closes it.
