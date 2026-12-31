@@ -1,0 +1,37 @@
+---
+import { Cpu, Feather, Scale, Zap } from "@lucide/astro";
+import Brand from "../components/Brand.astro";
+import Page from "../layouts/Page.astro";
+import { download } from "../links";
+
+// Startup time comes from a release build on a desktop PC.
+const facts = [
+  { icon: Feather, name: "One 14 MB exe", text: "Nothing to install and nothing else to download." },
+  { icon: Zap, name: "Opens right away", text: "The window is ready in under 0.4 seconds on a desktop PC." },
+  { icon: Cpu, name: "No browser inside", text: "Native code, drawn on your GPU with egui and DirectX 12." },
+  { icon: Scale, name: "Open source", text: "MIT licensed. Read it, change it, build it yourself." },
+];
+---
+
+<Page
+  title="jot is a native Windows notepad written in Rust"
+  description="jot is a real Windows program written in Rust, not a web page in a frame. One 14 MB exe that opens in under 0.4 seconds. Free and MIT licensed."
+>
+  <div class="copy">
+    <span class="mark"><Brand name="rust" size={32} /></span>
+    <h1>Native, and written in Rust</h1>
+    <p>jot is a real Windows program, not a web page in a frame. That keeps it small, quick to open and quiet in the background.</p>
+    <div class="actions">
+      <a class="button" href={download}><Brand name="windows" size={16} />Download</a>
+    </div>
+  </div>
+  <ul class="facts">
+    {facts.map(({ icon: Icon, name, text }) => (
+      <li>
+        <Icon size={24} stroke-width={1.5} />
+        <h2>{name}</h2>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+</Page>

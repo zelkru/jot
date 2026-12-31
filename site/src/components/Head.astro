@@ -1,4 +1,6 @@
 ---
+import { publicPath } from "../links";
+
 interface Props {
   title: string;
   description: string;
@@ -6,7 +8,7 @@ interface Props {
   index?: boolean;
 }
 const { title, description, schema, index = true } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site).href;
+const url = new URL(publicPath(Astro.url.pathname), Astro.site).href;
 const image = new URL("/og.png", Astro.site).href;
 ---
 

@@ -1,0 +1,15 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  middle?: boolean;
+}
+const { src, alt, middle = false } = Astro.props;
+---
+
+<div class:list={["window", { middle }]}>
+  <Image src={src} alt={alt} widths={[900, 1350, 1800]} sizes="(max-width: 800px) 700px, 60vw" quality={90} loading="eager" fetchpriority="high" />
+</div>

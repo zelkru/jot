@@ -1,0 +1,37 @@
+---
+import Brand from "../components/Brand.astro";
+import Head from "../components/Head.astro";
+import { publicPath, repo } from "../links";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object;
+  index?: boolean;
+}
+const pages = [
+  { href: "/", name: "Write" },
+  { href: "/focus", name: "Focus" },
+  { href: "/keys", name: "Keys" },
+  { href: "/rust", name: "Rust" },
+];
+const path = publicPath(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang="en">
+  <head><Head {...Astro.props} /></head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="jot, home">
+        <svg viewBox="7 5 18 22" aria-hidden="true"><path d="M8 6h8v10h8v10H8z"></path><path d="M18 6l6 6v2h-6z"></path></svg>jot
+      </a>
+      <nav aria-label="Pages">
+        {pages.map(({ href, name }) => <a href={href} aria-current={href === path ? "page" : undefined}>{name}</a>)}
+      </nav>
+      <a class="source" href={repo}><Brand name="github" />GitHub</a>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>

@@ -11,14 +11,15 @@
   --gutter: max(9vw, (100vw - 1200px) / 2);
 }
 * { box-sizing: border-box; min-width: 0; margin: 0; }
-html { background: #000; color-scheme: dark; scroll-behavior: smooth; }
+html { background: #000; color-scheme: dark; }
+@view-transition { navigation: auto; }
 /* A fixed layer, because fixed backgrounds stutter on phones. */
 body::before { content: ""; position: fixed; z-index: -1; inset: 0; background: url(/background.webp) center / cover no-repeat; }
-body { color: var(--text); font: 17px/1.55 Iosevka, ui-monospace, Consolas, monospace; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100svh; color: var(--text); font: 17px/1.55 Iosevka, ui-monospace, Consolas, monospace; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
 
-header { position: sticky; z-index: 1; top: 0; background: linear-gradient(#000 60%, transparent); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; padding-inline: var(--gutter); }
+header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; padding-inline: var(--gutter); }
 header a { display: inline-flex; align-items: center; min-height: 44px; transition: color 0.15s; }
 header a:hover { color: var(--bright); }
 .brand { justify-self: start; gap: 10px; color: var(--bright); font-size: 20px; font-weight: 500; }
@@ -29,11 +30,10 @@ nav a:hover, nav a[aria-current] { color: var(--bright); }
 .source { justify-self: end; gap: 8px; }
 .source:hover { color: var(--bright); }
 
-/* Only as tall as its content, so the top of the next section shows there is more. */
-section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: clamp(28px, 5vw, 88px); padding: clamp(32px, 7svh, 72px) var(--gutter); scroll-margin-top: 76px; }
-section:last-child { min-height: calc(100svh - 76px); }
+/* Every page fits the screen, so nothing scrolls. */
+main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: clamp(28px, 5vw, 88px); padding: 0 var(--gutter) 40px; }
 
-h1, h2 { color: var(--bright); font-size: clamp(32px, 3.9vw, 60px); font-weight: 500; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { color: var(--bright); font-size: clamp(32px, 3.9vw, 60px); font-weight: 500; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
 .copy p { max-width: 42ch; margin-top: 22px; text-wrap: pretty; }
 .tag { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; margin-bottom: 20px; padding-inline: 12px 14px; border: 1px solid var(--line); border-radius: 18px; background: #000; font-size: 15px; transition: border-color 0.15s; }
 .tag:hover { border-color: var(--muted); }
@@ -48,31 +48,42 @@ small { display: block; margin-top: 14px; color: var(--muted); font-size: 15px; 
 .keys { display: flex; gap: 8px; }
 kbd { min-width: 44px; padding: 6px 12px; border: 1px solid #303030; border-radius: 6px; background: #000; color: var(--bright); font: inherit; font-size: 15px; text-align: center; }
 
-.window { justify-self: end; width: 100%; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); }
+.window { justify-self: end; width: min(100%, (100svh - 140px) * 1.406); overflow: hidden; border-radius: 10px; border: 1px solid var(--line); }
 .window img { display: block; width: 100%; height: auto; }
 
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); padding: 0; list-style: none; }
 .facts svg { display: block; color: var(--muted); }
-h3 { margin-top: 16px; color: var(--bright); font-size: 20px; font-weight: 500; }
+h2 { margin-top: 16px; color: var(--bright); font-size: 20px; font-weight: 500; }
 .facts p { max-width: 30ch; margin-top: 6px; }
-.missing { grid-template-columns: 1fr; }
 
 @media (max-width: 800px) {
   :root { --gutter: 20px; }
   body { font-size: 16px; }
   header { height: 64px; }
-  section, section:last-child { grid-template-columns: minmax(0, 1fr); gap: 28px; min-height: 0; padding-block: 24px 64px; scroll-margin-top: 64px; }
+  main { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); align-items: start; gap: 28px; padding-block: 20px 24px; }
   .copy p { margin-top: 14px; }
   .actions { margin-top: 20px; }
   .tag, .mark { margin-bottom: 14px; }
   small { margin-top: 10px; }
   /* Shown larger than the screen and cropped, so the text stays readable. */
-  .window { height: 420px; }
-  .window img { flex: none; width: auto; max-width: none; height: 100%; }
+  .window { justify-self: stretch; width: auto; height: 100%; max-height: 500px; }
+  .window img { flex: none; width: auto; max-width: none; height: 100%; min-height: 380px; }
   .window.middle { display: flex; justify-content: center; }
   .facts { gap: 24px 20px; }
-  h3 { margin-top: 10px; font-size: 17px; }
+  h2 { margin-top: 10px; font-size: 17px; }
   .facts p { font-size: 15px; line-height: 1.4; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } * { transition: none !important; } }
 @media (max-width: 520px) { .source { display: none; } header { grid-template-columns: 1fr auto; } }
+/* Short phones: the names alone say enough. */
+@media (max-width: 800px) and (max-height: 700px) { .facts p { display: none; } }
+@media (max-width: 800px) and (max-height: 620px) { .tag, .mark, .facts svg { display: none; } main { gap: 20px; padding-top: 8px; } }
+/* Phones on their side: keep the copy, drop the picture. */
+@media (max-height: 460px) {
+  main { grid-template: 1fr / 1fr; align-items: center; padding-block: 0 16px; }
+  .window, .window.middle, .facts, .tag, .mark { display: none; }
+  h1 { font-size: 30px; }
+  .copy p { margin-top: 10px; }
+  .actions { margin-top: 14px; }
+  small { margin-top: 8px; }
+}

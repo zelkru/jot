@@ -1,0 +1,19 @@
+---
+import { Focus } from "@lucide/astro";
+import focus from "../assets/focus.png";
+import Shot from "../components/Shot.astro";
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="Focus mode: write one paragraph at a time in jot"
+  description="Focus mode in jot hides the tabs, status bar and line numbers, then dims everything but the paragraph you are writing. Press Ctrl+Shift+F to try it."
+>
+  <div class="copy">
+    <Focus class="mark" size={28} stroke-width={1.5} />
+    <h1>One paragraph at a time</h1>
+    <p>Focus mode hides the tabs, the status bar and the line numbers, then dims everything but the paragraph you are writing.</p>
+    <p class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F</kbd></p>
+  </div>
+  <Shot src={focus} alt="Focus mode in jot, with one paragraph lit and the rest dimmed" />
+</Page>

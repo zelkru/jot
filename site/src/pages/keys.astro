@@ -1,0 +1,19 @@
+---
+import { Keyboard } from "@lucide/astro";
+import keys from "../assets/keys.png";
+import Shot from "../components/Shot.astro";
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="Keyboard shortcuts in jot, the tiny Windows notepad"
+  description="Tabs, search, font size and opacity all have a keyboard shortcut in jot. Press F1 at any time to see the full list."
+>
+  <div class="copy">
+    <Keyboard class="mark" size={28} stroke-width={1.5} />
+    <h1>Your hands stay on the keyboard</h1>
+    <p>Tabs, search, font size and opacity all have a shortcut. When you forget one, the full list is a single key away.</p>
+    <p class="keys"><kbd>F1</kbd></p>
+  </div>
+  <Shot src={keys} alt="The list of keyboard shortcuts in jot, open over a note" middle />
+</Page>

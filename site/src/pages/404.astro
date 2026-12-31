@@ -1,20 +1,11 @@
 ---
-import Head from "../components/Head.astro";
-import "../styles/global.css";
+import Page from "../layouts/Page.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head><Head title="Page not found: jot" description="This page does not exist." index={false} /></head>
-  <body>
-    <main>
-      <section class="missing">
-        <div class="copy">
-          <h1>Nothing written here</h1>
-          <p>This page does not exist.</p>
-          <div class="actions"><a class="button" href="/">Back to jot</a></div>
-        </div>
-      </section>
-    </main>
-  </body>
-</html>
+<Page title="Page not found: jot" description="This page does not exist." index={false}>
+  <div class="copy">
+    <h1>Nothing written here</h1>
+    <p>This page does not exist.</p>
+    <div class="actions"><a class="button" href="/">Back to jot</a></div>
+  </div>
+</Page>
