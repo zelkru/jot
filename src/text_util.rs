@@ -56,7 +56,9 @@ pub fn paragraph_range(text: &str, pos: usize) -> Range<usize> {
     };
     let is_blank = |r: &Range<usize>| text[r.clone()].trim().is_empty();
 
-    let cur = line_of(pos.min(text.len().saturating_sub(1)).max(0));
+    // At the very end, step back one whole character (not one byte) to stay on the last line.
+    let last_char = text.char_indices().next_back().map_or(0, |(i, _)| i);
+    let cur = line_of(pos.min(last_char));
     if text.is_empty() || is_blank(&cur) {
         return cur;
     }
@@ -165,5 +167,16 @@ mod tests {
     #[test]
     fn words() {
         assert_eq!(word_count("  a  b\nc "), 3);
+    }
+
+    #[test]
+    fn paragraph_range_handles_multibyte_text_at_every_cursor() {
+        for text in ["", "ñ", "adiós, mamá", "lista 🚀", "uno\n\nestá aquí\n", "é\n", "a\n\n", "日本\n語"] {
+            for (pos, _) in text.char_indices().chain([(text.len(), ' ')]) {
+                let r = paragraph_range(text, pos);
+                assert!(text.get(r.clone()).is_some(), "{text:?} at {pos} gave {r:?}");
+            }
+        }
+        assert_eq!(paragraph_range("uno\n\nmañana ñ", "uno\n\nmañana ñ".len()), 5.."uno\n\nmañana ñ".len());
     }
 }
