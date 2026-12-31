@@ -1,46 +1,59 @@
-# jot
+<p align="center">
+  <img src="assets/logo.svg" width="96" alt="jot logo">
+</p>
 
-A tiny, native notepad for Windows. Minimal, translucent, Markdown-friendly, styled with the
-[Alacritty](https://alacritty.org) palette. Written in Rust with [egui](https://github.com/emilk/egui).
+<h1 align="center">jot</h1>
 
-- Borderless window with a thin title bar and adjustable **translucency**
-- **Tabs** in the title bar (like WezTerm): several files in one window, hidden when only one is open
-- A **keybinds overlay** on `F1`
-- **Line numbers**, **word wrap** (on by default, toggleable), any installed **font** at any size
-- **Live Markdown**: `# Title` is a big heading as you type, plus bold, italic, code, quotes, lists, tasks, links
-- **Focus mode**: chrome hidden, centered column, everything but the current paragraph dimmed
-- Find, open/save, drag and drop, unsaved-changes prompt, CRLF and UTF-8 handled
+<p align="center">
+  <strong>A tiny, native notepad for Windows.</strong><br>
+  Translucent, tabbed, live Markdown. One exe, no installer.<br>
+  Styled with <a href="https://github.com/zelkru/ash">Ash</a>.
+</p>
 
-## Download
+<p align="center">
+  <a href="https://github.com/zelkru/jot/releases/latest">Download</a>
+</p>
 
-Grab `jot.exe` (or the zip) from the [latest release](https://github.com/zelkru/jot/releases/latest) and run it.
-It is a single file, no installer needed. Windows may show a SmartScreen warning because the exe is unsigned:
-choose **More info**, then **Run anyway**.
+<p align="center">
+  <img src="docs/editor.webp" alt="A Markdown note in jot, with three tabs, line numbers and styled headings, tasks and links">
+</p>
+
+- **Live Markdown.** Headings, bold, italic, code, quotes, lists, tasks and links are styled as you type.
+- **Tabs.** Several files in one window. The tab strip hides when only one is open.
+- **Focus mode.** Everything disappears except your text, and all but the current paragraph is dimmed.
+- **Yours.** Any installed font at any size, adjustable translucency, optional line numbers and word wrap.
+- **Careful with files.** Asks before closing unsaved changes, and handles UTF-8 and CRLF.
+
+<p align="center">
+  <img src="docs/focus.webp" width="49%" alt="Focus mode with one paragraph lit and the rest dimmed">
+  <img src="docs/keys.webp" width="49%" alt="The keybinds overlay">
+</p>
+
+## Get it
+
+Download `jot.exe` from the [latest release](https://github.com/zelkru/jot/releases/latest) and run it.
+The exe is unsigned, so if SmartScreen warns you, choose **More info**, then **Run anyway**.
 
 ## Keys
 
-| Key | Action |
-|---|---|
-| `Ctrl+T` / `Ctrl+N`, `Ctrl+W` | New tab, close tab |
-| `Ctrl+Tab` / `Ctrl+Shift+Tab`, `Alt+1` to `Alt+9` | Next / previous tab, go to tab |
-| `Ctrl+O` / `Ctrl+S` / `Ctrl+Shift+S` | Open file(s) in tabs, save, save as |
-| `F1` | Show all keybinds |
-| `Ctrl+Shift+B` | Tab bar: auto, always, never |
-| `Ctrl+F`, `F3` / `Shift+F3` | Find, next / previous match |
-| `Alt+Z` | Toggle word wrap |
-| `Ctrl+Shift+F` (`Esc` to leave) | Focus mode |
-| `F11` | Fullscreen |
-| `Ctrl+Scroll`, `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Font size, reset |
-| `Ctrl+Alt+Up` / `Ctrl+Alt+Down` | Opacity |
-| `Ctrl+Shift+L` | Toggle line numbers |
-| `Ctrl+Shift+M` | Toggle Markdown styling |
+Press `F1` in the app to see them all.
 
-Markdown styling is on for `.md` files and for new, unsaved documents.
+| Key | Action |
+| --- | --- |
+| `Ctrl+T`, `Ctrl+W` | New tab, close tab |
+| `Ctrl+Tab`, `Alt+1` to `Alt+9` | Next tab, go to tab |
+| `Ctrl+O`, `Ctrl+S`, `Ctrl+Shift+S` | Open, save, save as |
+| `Ctrl+F`, `F3` | Find, next match |
+| `Ctrl+Shift+F` | Focus mode |
+| `Ctrl+Scroll`, `Ctrl+0` | Font size, reset |
+| `Ctrl+Alt+Up`, `Ctrl+Alt+Down` | Opacity |
+| `Alt+Z` | Word wrap |
+| `Ctrl+Shift+M` | Markdown styling |
 
 ## Config
 
-`~/.config/jot/config.toml` (under `%USERPROFILE%`), created when you change a setting and reloaded
-when edited. The `JOT_CONFIG` environment variable points to another file.
+`%USERPROFILE%\.config\jot\config.toml` is created when you change a setting and reloaded when you edit it.
+Set `JOT_CONFIG` to use another file.
 
 ```toml
 font = "IosevkaTerm Nerd Font Mono"   # installed family name, or a path to a .ttf/.otf
@@ -48,7 +61,7 @@ font_size = 18.0
 opacity = 0.92                        # 0.3 to 1.0
 word_wrap = true
 line_numbers = true
-tab_bar = "auto"                     # auto (only with 2+ files), always, never
+tab_bar = "auto"                      # auto (only with 2+ files), always, never
 focus_column = 72.0                   # focus mode width in characters
 ```
 
@@ -57,30 +70,17 @@ focus_column = 72.0                   # focus mode width in characters
 Needs Rust (MSVC toolchain) and the Visual Studio Build Tools.
 
 ```powershell
-cargo run --release -- notes.md todo.md   # every file opens in its own tab
-pwsh ./scripts/install.ps1     # release build -> %LOCALAPPDATA%\Programs\jot + Start Menu shortcut
+cargo run --release -- notes.md todo.md
+pwsh ./scripts/install.ps1   # builds, installs for your user, adds a Start Menu shortcut
 ```
 
-## Performance
+`python scripts/make-icon.py` regenerates the logo and icons in `assets/`.
 
-Measured on a release build (RTX 4060 Ti, Windows 10):
+## Good to know
 
-| | Small file | 3 MB Markdown file |
-|---|---|---|
-| Window ready | ~0.15 to 0.35 s | ~0.15 s |
-| Memory | ~225 MB | ~790 MB |
-| Idle CPU | ~0% | ~3% |
+- Markdown styling is on for `.md` files and new documents, and off for files over 1 MB.
+- Markdown markers are dimmed, not hidden.
+- Expect about 225 MB of memory. Most of it is the GPU driver and renderer, not your text.
+- jot is made for notes. Files of several megabytes open, but editing them feels slower.
 
-Most of the memory is the GPU driver and wgpu, not the text. The renderer is wgpu on DirectX 12:
-the OpenGL renderer is smaller but cannot do a translucent window on Windows.
-Files over 1 MB open with Markdown styling off.
-
-## Notes
-
-- The document lives in a plain `String` inside egui's text widget, which is very fast for notes but
-  lays the whole text out each edit, so multi-megabyte files will feel slower.
-- Markdown markers (`#`, `**`) are dimmed, not hidden.
-
-## License
-
-[MIT](LICENSE)
+Built with Rust and [egui](https://github.com/emilk/egui). [MIT](LICENSE) licensed.
