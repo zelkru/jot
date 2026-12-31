@@ -8,6 +8,7 @@ mod fonts;
 mod highlight;
 mod icon;
 mod md;
+mod quit;
 mod text_util;
 
 use eframe::egui;
@@ -15,6 +16,14 @@ use eframe::egui_wgpu::{WgpuConfiguration, WgpuSetup};
 use eframe::wgpu;
 
 fn main() -> eframe::Result {
+    // Used by the installer, before the arguments are taken as files.
+    let mut args = std::env::args_os().skip(1);
+    if let (Some(flag), Some(exe)) = (args.next(), args.next())
+        && flag == "--quit"
+    {
+        std::process::exit(if quit::close_all(exe.as_ref()) { 0 } else { 1 });
+    }
+
     let files: Vec<std::path::PathBuf> = std::env::args_os().skip(1).map(std::path::PathBuf::from).collect();
 
     // DirectX 12 only: skips loading the Vulkan drivers, which saves memory and startup time.
